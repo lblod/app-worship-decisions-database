@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.43.1 (2026-12-24)
+- Fix Oost-Vlaanderen incorrectly registered as 0% mede-financier for Orthodoxe Parochie Heilige Apostelen [DL-7770]
+- Add a script to heal the 14 affected submissions individually and log each result
+
+### Deploy notes
+```
+drc restart migrations # wait for "All migrations executed"
+```
+
+After the migration has run, preview and then execute the scoped healing script from a machine that can reach `submissions-dispatcher`:
+
+```
+./scripts/local/heal_holy_apostles_submissions.sh
+HEAL_ENDPOINT='http://submissions-dispatcher/heal-submission' ./scripts/local/heal_holy_apostles_submissions.sh --execute
+```
+
 ## v0.43.0 (2026-12-21)
 - Add `check-url-service` [DL-7568]
 
